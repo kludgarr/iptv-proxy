@@ -17,7 +17,8 @@ import (
 // If the key is not set in any of the sources, the empty string is
 // returned.
 func String(sources []Source, key string,
-	options ...Option) (value string) {
+	options ...Option,
+) (value string) {
 	s, _ := get(sources, key, options...)
 	if s == nil {
 		return ""
@@ -40,13 +41,15 @@ func String(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and its corresponding value is empty.
 func CSV(sources []Source, key string,
-	options ...Option) (values []string) {
+	options ...Option,
+) (values []string) {
 	csv, _ := csv(sources, key, options...)
 	return csv
 }
 
 func csv(sources []Source, key string,
-	options ...Option) (values []string, sourceName string) {
+	options ...Option,
+) (values []string, sourceName string) {
 	csv, sourceName := get(sources, key, options...)
 	if csv == nil {
 		return nil, sourceName
@@ -74,7 +77,8 @@ func csv(sources []Source, key string,
 //   - Trim quotes.
 //   - Force lowercase.
 func GetParse[T any](sources []Source, key string, //nolint:ireturn
-	parse ParseFunc[T], options ...Option) (value T, err error) {
+	parse Func[T], options ...Option,
+) (value T, err error) {
 	s, sourceKind := get(sources, key, options...)
 	if s == nil {
 		return value, nil
@@ -107,7 +111,8 @@ func GetParse[T any](sources []Source, key string, //nolint:ireturn
 //   - Trim quotes.
 //   - Force lowercase.
 func GetParsePtr[T any](sources []Source, key string,
-	parse ParseFunc[T], options ...Option) (value *T, err error) {
+	parse Func[T], options ...Option,
+) (value *T, err error) {
 	s, sourceKind := get(sources, key, options...)
 	if s == nil {
 		return nil, nil //nolint:nilnil
@@ -131,7 +136,8 @@ func GetParsePtr[T any](sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Int(sources []Source, key string,
-	options ...Option) (n int, err error) {
+	options ...Option,
+) (n int, err error) {
 	return GetParse(sources, key, parseInt, options...)
 }
 
@@ -144,7 +150,8 @@ func Int(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Int8(sources []Source, key string,
-	options ...Option) (n int8, err error) {
+	options ...Option,
+) (n int8, err error) {
 	return GetParse(sources, key, parseInt8, options...)
 }
 
@@ -157,7 +164,8 @@ func Int8(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Int16(sources []Source, key string,
-	options ...Option) (n int16, err error) {
+	options ...Option,
+) (n int16, err error) {
 	return GetParse(sources, key, parseInt16, options...)
 }
 
@@ -171,7 +179,8 @@ func Int16(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Int32(sources []Source, key string,
-	options ...Option) (n int32, err error) {
+	options ...Option,
+) (n int32, err error) {
 	return GetParse(sources, key, parseInt32, options...)
 }
 
@@ -185,7 +194,8 @@ func Int32(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Int64(sources []Source, key string,
-	options ...Option) (n int64, err error) {
+	options ...Option,
+) (n int64, err error) {
 	return GetParse(sources, key, parseInt64, options...)
 }
 
@@ -199,7 +209,8 @@ func Int64(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Uint(sources []Source, key string,
-	options ...Option) (n uint, err error) {
+	options ...Option,
+) (n uint, err error) {
 	return GetParse(sources, key, parseUint, options...)
 }
 
@@ -212,7 +223,8 @@ func Uint(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Uint8(sources []Source, key string,
-	options ...Option) (n uint8, err error) {
+	options ...Option,
+) (n uint8, err error) {
 	return GetParse(sources, key, parseUint8, options...)
 }
 
@@ -225,7 +237,8 @@ func Uint8(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Uint16(sources []Source, key string,
-	options ...Option) (n uint16, err error) {
+	options ...Option,
+) (n uint16, err error) {
 	return GetParse(sources, key, parseUint16, options...)
 }
 
@@ -238,7 +251,8 @@ func Uint16(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Uint32(sources []Source, key string,
-	options ...Option) (n uint32, err error) {
+	options ...Option,
+) (n uint32, err error) {
 	return GetParse(sources, key, parseUint32, options...)
 }
 
@@ -251,7 +265,8 @@ func Uint32(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Uint64(sources []Source, key string,
-	options ...Option) (n uint64, err error) {
+	options ...Option,
+) (n uint64, err error) {
 	return GetParse(sources, key, parseUint64, options...)
 }
 
@@ -264,7 +279,8 @@ func Uint64(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Float32(sources []Source, key string,
-	options ...Option) (f float32, err error) {
+	options ...Option,
+) (f float32, err error) {
 	return GetParse(sources, key, parseFloat32, options...)
 }
 
@@ -277,7 +293,8 @@ func Float32(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Float64(sources []Source, key string,
-	options ...Option) (f float64, err error) {
+	options ...Option,
+) (f float64, err error) {
 	return GetParse(sources, key, parseFloat64, options...)
 }
 
@@ -294,7 +311,8 @@ func Float64(sources []Source, key string,
 // Otherwise, if the value is not one of the above, an error is returned
 // with the key name and source name in its message.
 func BoolPtr(sources []Source, key string, options ...Option) (
-	boolPtr *bool, err error) {
+	boolPtr *bool, err error,
+) {
 	return GetParse(sources, key, parseBool, options...)
 }
 
@@ -307,7 +325,8 @@ func BoolPtr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func IntPtr(sources []Source, key string, options ...Option) (
-	intPtr *int, err error) {
+	intPtr *int, err error,
+) {
 	return GetParsePtr(sources, key, parseInt, options...)
 }
 
@@ -320,7 +339,8 @@ func IntPtr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Int8Ptr(sources []Source, key string, options ...Option) (
-	pointer *int8, err error) {
+	pointer *int8, err error,
+) {
 	return GetParsePtr(sources, key, parseInt8, options...)
 }
 
@@ -333,7 +353,8 @@ func Int8Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Int16Ptr(sources []Source, key string, options ...Option) (
-	pointer *int16, err error) {
+	pointer *int16, err error,
+) {
 	return GetParsePtr(sources, key, parseInt16, options...)
 }
 
@@ -346,7 +367,8 @@ func Int16Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Int32Ptr(sources []Source, key string, options ...Option) (
-	pointer *int32, err error) {
+	pointer *int32, err error,
+) {
 	return GetParsePtr(sources, key, parseInt32, options...)
 }
 
@@ -359,7 +381,8 @@ func Int32Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Int64Ptr(sources []Source, key string, options ...Option) (
-	pointer *int64, err error) {
+	pointer *int64, err error,
+) {
 	return GetParsePtr(sources, key, parseInt64, options...)
 }
 
@@ -373,7 +396,8 @@ func Int64Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func UintPtr(sources []Source, key string, options ...Option) (
-	pointer *uint, err error) {
+	pointer *uint, err error,
+) {
 	return GetParsePtr(sources, key, parseUint, options...)
 }
 
@@ -386,7 +410,8 @@ func UintPtr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Uint8Ptr(sources []Source, key string, options ...Option) (
-	uint8Ptr *uint8, err error) {
+	uint8Ptr *uint8, err error,
+) {
 	return GetParsePtr(sources, key, parseUint8, options...)
 }
 
@@ -399,7 +424,8 @@ func Uint8Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Uint16Ptr(sources []Source, key string, options ...Option) (
-	uint16Ptr *uint16, err error) {
+	uint16Ptr *uint16, err error,
+) {
 	return GetParsePtr(sources, key, parseUint16, options...)
 }
 
@@ -412,7 +438,8 @@ func Uint16Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Uint32Ptr(sources []Source, key string, options ...Option) (
-	uint32Ptr *uint32, err error) {
+	uint32Ptr *uint32, err error,
+) {
 	return GetParsePtr(sources, key, parseUint32, options...)
 }
 
@@ -425,12 +452,13 @@ func Uint32Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Uint64Ptr(sources []Source, key string, options ...Option) (
-	pointer *uint64, err error) {
+	pointer *uint64, err error,
+) {
 	return GetParsePtr(sources, key, parseUint64, options...)
 }
 
-// Float32 returns a pointer to a `float32` from the first value found
-// at the given key in the given sources in order.
+// Float32Ptr returns a pointer to a `float32` from the first value
+// found at the given key in the given sources in order.
 // If the value is not a valid float32 string, an error is
 // returned with the key name and the source name in its message.
 // The value is returned as `nil` if:
@@ -438,12 +466,13 @@ func Uint64Ptr(sources []Source, key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Float32Ptr(sources []Source, key string,
-	options ...Option) (pointer *float32, err error) {
+	options ...Option,
+) (pointer *float32, err error) {
 	return GetParsePtr(sources, key, parseFloat32, options...)
 }
 
-// Float64 returns a `float64` from the first value found at the given
-// key in the given sources in order.
+// Float64Ptr returns a `float64` from the first value found at the
+// given key in the given sources in order.
 // If the value is not a valid float64 string, an error is
 // returned with the key name and the source name in its message.
 // The value is returned as `nil` if:
@@ -451,6 +480,7 @@ func Float32Ptr(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option,
 //     if the key is set and its corresponding value is empty.
 func Float64Ptr(sources []Source, key string,
-	options ...Option) (pointer *float64, err error) {
+	options ...Option,
+) (pointer *float64, err error) {
 	return GetParsePtr(sources, key, parseFloat64, options...)
 }

@@ -33,7 +33,8 @@ func AcceptEmpty(accept bool) Option {
 // key is used, with the source name, the deprecated key and
 // the current key as arguments.
 func RetroKeys(handleDeprecatedKey func(source, deprecateKey, currentKey string),
-	deprecatedKeys ...string) Option {
+	deprecatedKeys ...string,
+) Option {
 	return func(s *settings) {
 		s.deprecatedKeys = deprecatedKeys
 		s.handleDeprecatedKey = handleDeprecatedKey
@@ -43,7 +44,8 @@ func RetroKeys(handleDeprecatedKey func(source, deprecateKey, currentKey string)
 // IsRetro indicates that all the keys given are retro-compatible keys,
 // and that the currentKey given should be used instead.
 func IsRetro(handleDeprecatedKey func(source, deprecateKey, currentKey string),
-	currentKey string) Option {
+	currentKey string,
+) Option {
 	return func(s *settings) {
 		s.currentKey = currentKey
 		s.handleDeprecatedKey = handleDeprecatedKey

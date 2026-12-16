@@ -239,7 +239,8 @@ func (r *Reader) IntPtr(key string, options ...Option) (intPtr *int, err error) 
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func (r *Reader) Int8Ptr(key string, options ...Option) (
-	pointer *int8, err error) {
+	pointer *int8, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Int8Ptr(r.sources, key, parseOptions...)
 }
@@ -253,7 +254,8 @@ func (r *Reader) Int8Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func (r *Reader) Int16Ptr(key string, options ...Option) (
-	pointer *int16, err error) {
+	pointer *int16, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Int16Ptr(r.sources, key, parseOptions...)
 }
@@ -268,7 +270,8 @@ func (r *Reader) Int16Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func (r *Reader) Int32Ptr(key string, options ...Option) (
-	pointer *int32, err error) {
+	pointer *int32, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Int32Ptr(r.sources, key, parseOptions...)
 }
@@ -283,7 +286,8 @@ func (r *Reader) Int32Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func (r *Reader) Int64Ptr(key string, options ...Option) (
-	pointer *int64, err error) {
+	pointer *int64, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Int64Ptr(r.sources, key, parseOptions...)
 }
@@ -297,7 +301,8 @@ func (r *Reader) Int64Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) UintPtr(key string, options ...Option) (
-	pointer *uint, err error) {
+	pointer *uint, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.UintPtr(r.sources, key, parseOptions...)
 }
@@ -322,7 +327,8 @@ func (r *Reader) Uint8Ptr(key string, options ...Option) (uint8Ptr *uint8, err e
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) Uint16Ptr(key string, options ...Option) (
-	uint16Ptr *uint16, err error) {
+	uint16Ptr *uint16, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Uint16Ptr(r.sources, key, parseOptions...)
 }
@@ -335,7 +341,8 @@ func (r *Reader) Uint16Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) Uint32Ptr(key string, options ...Option) (
-	uint32Ptr *uint32, err error) {
+	uint32Ptr *uint32, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Uint32Ptr(r.sources, key, parseOptions...)
 }
@@ -348,7 +355,8 @@ func (r *Reader) Uint32Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) Uint64Ptr(key string, options ...Option) (
-	pointer *uint64, err error) {
+	pointer *uint64, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Uint64Ptr(r.sources, key, parseOptions...)
 }
@@ -361,7 +369,8 @@ func (r *Reader) Uint64Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) Float32Ptr(key string, options ...Option) (
-	pointer *float32, err error) {
+	pointer *float32, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Float32Ptr(r.sources, key, parseOptions...)
 }
@@ -374,7 +383,8 @@ func (r *Reader) Float32Ptr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) Float64Ptr(key string, options ...Option) (
-	pointer *float64, err error) {
+	pointer *float64, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Float64Ptr(r.sources, key, parseOptions...)
 }

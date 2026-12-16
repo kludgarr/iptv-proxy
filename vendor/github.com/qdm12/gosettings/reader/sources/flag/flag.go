@@ -44,7 +44,8 @@ func New(osArgs []string) (source *Source) {
 }
 
 func parseOne(osArgs []string) (key, value string,
-	nextOsArgs []string) {
+	nextOsArgs []string,
+) {
 	if len(osArgs) == 0 { // this should not happen
 		return "", "", osArgs
 	}

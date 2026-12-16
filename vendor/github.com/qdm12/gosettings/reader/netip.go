@@ -14,7 +14,8 @@ import (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) NetipAddr(key string, options ...Option) (
-	addr netip.Addr, err error) {
+	addr netip.Addr, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.NetipAddr(r.sources, key, parseOptions...)
 }
@@ -27,7 +28,8 @@ func (r *Reader) NetipAddr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) NetipAddrPort(key string, options ...Option) (
-	addr netip.AddrPort, err error) {
+	addr netip.AddrPort, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.NetipAddrPort(r.sources, key, parseOptions...)
 }
@@ -40,7 +42,8 @@ func (r *Reader) NetipAddrPort(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) NetipPrefix(key string, options ...Option) (
-	addr netip.Prefix, err error) {
+	addr netip.Prefix, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.NetipPrefix(r.sources, key, parseOptions...)
 }
@@ -62,7 +65,8 @@ func (r *Reader) NetipPrefix(key string, options ...Option) (
 //   - Trim quotes.
 //   - Force lowercase.
 func (r *Reader) CSVNetipAddresses(key string, options ...Option) (
-	addresses []netip.Addr, err error) {
+	addresses []netip.Addr, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.CSVNetipAddresses(r.sources, key, parseOptions...)
 }
@@ -84,7 +88,8 @@ func (r *Reader) CSVNetipAddresses(key string, options ...Option) (
 //   - Trim quotes.
 //   - Force lowercase.
 func (r *Reader) CSVNetipAddrPorts(key string, options ...Option) (
-	addrPorts []netip.AddrPort, err error) {
+	addrPorts []netip.AddrPort, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.CSVNetipAddrPorts(r.sources, key, parseOptions...)
 }
@@ -106,7 +111,8 @@ func (r *Reader) CSVNetipAddrPorts(key string, options ...Option) (
 //   - Trim quotes.
 //   - Force lowercase.
 func (r *Reader) CSVNetipPrefixes(key string, options ...Option) (
-	prefixes []netip.Prefix, err error) {
+	prefixes []netip.Prefix, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.CSVNetipPrefixes(r.sources, key, parseOptions...)
 }

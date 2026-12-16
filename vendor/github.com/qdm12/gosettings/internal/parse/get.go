@@ -27,7 +27,8 @@ func Get(sources []Source, key string, options ...Option) (value *string) {
 }
 
 func get(sources []Source, key string, options ...Option) (
-	value *string, sourceKind string) {
+	value *string, sourceKind string,
+) {
 	settings := settingsFromOptions(options)
 
 	keysToTry := make([]string, 0, 1+len(settings.deprecatedKeys))
@@ -80,24 +81,7 @@ func postProcessValue(value string, settings settings) string {
 		value = strings.ToLower(value)
 	}
 
-	cutSet := map[string]struct{}{}
-	if *settings.trimSpace {
-		// Only latin charset
-		spaceCharacters := []rune{'\t', '\n', '\v', '\f', '\r', ' ', 0x85, 0xA0}
-		for _, r := range spaceCharacters {
-			cutSet[string(r)] = struct{}{}
-		}
-	}
-
-	if *settings.trimLineEndings {
-		cutSet["\r"] = struct{}{}
-		cutSet["\n"] = struct{}{}
-	}
-
-	cutSetString := ""
-	for s := range cutSet {
-		cutSetString += s
-	}
+	cutSetString := trimCharacters(settings)
 
 	quotes := []rune{'\'', '"', '`'}
 	for {
@@ -113,4 +97,20 @@ func postProcessValue(value string, settings settings) string {
 		break
 	}
 	return value
+}
+
+// trimCharacters returns the characters to trim from both ends of a
+// value, as a string of runes accepted by strings.Trim.
+func trimCharacters(settings settings) (cutSet string) {
+	const capacity = 10
+	characters := make([]rune, 0, capacity)
+	if *settings.trimSpace {
+		// Only latin charset
+		spaceCharacters := []rune{'\t', '\n', '\v', '\f', '\r', ' ', 0x85, 0xA0}
+		characters = append(characters, spaceCharacters...)
+	}
+	if *settings.trimLineEndings {
+		characters = append(characters, '\r', '\n')
+	}
+	return string(characters)
 }

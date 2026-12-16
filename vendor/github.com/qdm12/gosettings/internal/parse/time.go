@@ -14,7 +14,8 @@ import (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func DurationPtr(sources []Source, key string,
-	options ...Option) (durationPtr *time.Duration, err error) {
+	options ...Option,
+) (durationPtr *time.Duration, err error) {
 	return GetParsePtr(sources, key, time.ParseDuration, options...)
 }
 
@@ -27,6 +28,7 @@ func DurationPtr(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func Duration(sources []Source, key string,
-	options ...Option) (duration time.Duration, err error) {
+	options ...Option,
+) (duration time.Duration, err error) {
 	return GetParse(sources, key, time.ParseDuration, options...)
 }

@@ -1,11 +1,11 @@
 //go:build go1.18
-// +build go1.18
 
 package validate
 
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -18,10 +18,8 @@ var (
 // the given `possibilities`. Otherwise, an error is returned,
 // wrapping `ErrValueNotOneOf` and listing the `possibilities`.
 func IsOneOf[T comparable](value T, possibilities ...T) (err error) {
-	for _, possibility := range possibilities {
-		if value == possibility {
-			return nil
-		}
+	if slices.Contains(possibilities, value) {
+		return nil
 	}
 
 	return fmt.Errorf("%w: %v must be one of %s",
@@ -76,12 +74,8 @@ func AreAllOneOfCaseInsensitive(values, choices []string) (err error) {
 		lowercaseValue := strings.ToLower(value)
 		_, ok := set[lowercaseValue]
 		if !ok {
-			choiceStrings := make([]string, len(choices))
-			for i := range choices {
-				choiceStrings[i] = fmt.Sprintf("%v", choices[i])
-			}
 			return fmt.Errorf("%w: value %v, choices available are %s",
-				ErrValueNotOneOf, value, strings.Join(choiceStrings, ", "))
+				ErrValueNotOneOf, value, strings.Join(choices, ", "))
 		}
 	}
 

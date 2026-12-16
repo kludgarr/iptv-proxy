@@ -77,12 +77,11 @@ func parsePortString(portString string) (port uint16, err error) {
 	return uint16(portUint64), nil
 }
 
-var (
-	ErrPrivilegedPort = errors.New("listening on privileged port is not allowed")
-)
+var ErrPrivilegedPort = errors.New("listening on privileged port is not allowed")
 
 func makePrivilegedPortError(port uint16, uid int,
-	unprivilegedPortStart uint16) (err error) {
+	unprivilegedPortStart uint16,
+) (err error) {
 	errorDetails := []string{
 		fmt.Sprintf("user id %d", uid),
 	}

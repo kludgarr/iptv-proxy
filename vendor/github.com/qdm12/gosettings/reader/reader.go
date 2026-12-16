@@ -57,7 +57,7 @@ func (s *Settings) setDefaults() {
 		[]Source{flag.New(os.Args), env.New(env.Settings{Environ: os.Environ()})})
 
 	if s.HandleDeprecatedKey == nil { // Note: cannot use DefaultInterface
-		s.HandleDeprecatedKey = func(source, deprecatedKey, currentKey string) {}
+		s.HandleDeprecatedKey = func(_, _, _ string) {}
 	}
 	s.DefaultOptions = gosettings.DefaultSlice(s.DefaultOptions,
 		[]Option{ForceLowercase(true), AcceptEmpty(false)})

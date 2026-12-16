@@ -30,6 +30,6 @@ func (s *settings) setDefaults() {
 	s.forceLowercase = gosettings.DefaultPointer(s.forceLowercase, true)
 	s.acceptEmpty = gosettings.DefaultPointer(s.acceptEmpty, false)
 	if s.handleDeprecatedKey == nil {
-		s.handleDeprecatedKey = func(source, deprecateKey, currentKey string) {}
+		s.handleDeprecatedKey = func(_, _, _ string) {}
 	}
 }

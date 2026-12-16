@@ -15,7 +15,8 @@ import (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) DurationPtr(key string, options ...Option) (
-	durationPtr *time.Duration, err error) {
+	durationPtr *time.Duration, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.DurationPtr(r.sources, key, parseOptions...)
 }
@@ -29,7 +30,8 @@ func (r *Reader) DurationPtr(key string, options ...Option) (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     given key is set and its corresponding value is empty.
 func (r *Reader) Duration(key string, options ...Option) (
-	duration time.Duration, err error) {
+	duration time.Duration, err error,
+) {
 	parseOptions := r.makeParseOptions(options)
 	return parse.Duration(r.sources, key, parseOptions...)
 }

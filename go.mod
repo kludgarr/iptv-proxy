@@ -6,7 +6,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/jamesnetherton/m3u v0.4.0
 	github.com/kludgarr/go.xtream-codes v0.1.2
-	github.com/qdm12/gosettings v0.4.4
+	github.com/qdm12/gosettings v0.5.0
 )
 
 require (
@@ -44,4 +44,4 @@ require (
 	kernel.org/pub/linux/libs/security/libcap/psx v1.2.78 // indirect
 )
 
-go 1.26.0
+go 1.27

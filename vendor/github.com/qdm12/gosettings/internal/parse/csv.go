@@ -13,7 +13,8 @@ import (
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVParse[T any](sources []Source, key string,
-	parse ParseFunc[T], options ...Option) (values []T, err error) {
+	parse Func[T], options ...Option,
+) (values []T, err error) {
 	stringValues, sourceName := csv(sources, key, options...)
 	if stringValues == nil {
 		return nil, nil
@@ -38,7 +39,8 @@ func CSVParse[T any](sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVInt(sources []Source, key string,
-	options ...Option) (values []int, err error) {
+	options ...Option,
+) (values []int, err error) {
 	return CSVParse(sources, key, parseInt, options...)
 }
 
@@ -50,7 +52,8 @@ func CSVInt(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVInt8(sources []Source, key string,
-	options ...Option) (values []int8, err error) {
+	options ...Option,
+) (values []int8, err error) {
 	return CSVParse(sources, key, parseInt8, options...)
 }
 
@@ -62,7 +65,8 @@ func CSVInt8(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVInt16(sources []Source, key string,
-	options ...Option) (values []int16, err error) {
+	options ...Option,
+) (values []int16, err error) {
 	return CSVParse(sources, key, parseInt16, options...)
 }
 
@@ -74,7 +78,8 @@ func CSVInt16(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVInt32(sources []Source, key string,
-	options ...Option) (values []int32, err error) {
+	options ...Option,
+) (values []int32, err error) {
 	return CSVParse(sources, key, parseInt32, options...)
 }
 
@@ -86,7 +91,8 @@ func CSVInt32(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVInt64(sources []Source, key string,
-	options ...Option) (values []int64, err error) {
+	options ...Option,
+) (values []int64, err error) {
 	return CSVParse(sources, key, parseInt64, options...)
 }
 
@@ -98,7 +104,8 @@ func CSVInt64(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVUint(sources []Source, key string,
-	options ...Option) (values []uint, err error) {
+	options ...Option,
+) (values []uint, err error) {
 	return CSVParse(sources, key, parseUint, options...)
 }
 
@@ -110,7 +117,8 @@ func CSVUint(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVUint8(sources []Source, key string,
-	options ...Option) (values []uint8, err error) {
+	options ...Option,
+) (values []uint8, err error) {
 	return CSVParse(sources, key, parseUint8, options...)
 }
 
@@ -122,7 +130,8 @@ func CSVUint8(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVUint16(sources []Source, key string,
-	options ...Option) (values []uint16, err error) {
+	options ...Option,
+) (values []uint16, err error) {
 	return CSVParse(sources, key, parseUint16, options...)
 }
 
@@ -134,7 +143,8 @@ func CSVUint16(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVUint32(sources []Source, key string,
-	options ...Option) (values []uint32, err error) {
+	options ...Option,
+) (values []uint32, err error) {
 	return CSVParse(sources, key, parseUint32, options...)
 }
 
@@ -146,6 +156,7 @@ func CSVUint32(sources []Source, key string,
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVUint64(sources []Source, key string,
-	options ...Option) (values []uint64, err error) {
+	options ...Option,
+) (values []uint64, err error) {
 	return CSVParse(sources, key, parseUint64, options...)
 }

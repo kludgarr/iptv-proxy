@@ -1,6 +1,9 @@
 package validate
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 func orStrings[T comparable](elements []T) (result string) {
 	return joinStrings(elements, "or")
@@ -11,15 +14,19 @@ func joinStrings[T comparable](elements []T, lastJoin string) (result string) {
 		return ""
 	}
 
-	result = fmt.Sprint(elements[0])
+	var builder strings.Builder
+	fmt.Fprint(&builder, elements[0])
 	for i := 1; i < len(elements); i++ {
 		lastElement := i == len(elements)-1
 		if lastElement {
-			result += " " + lastJoin + " " + fmt.Sprint(elements[i])
-			continue
+			builder.WriteString(" ")
+			builder.WriteString(lastJoin)
+			builder.WriteString(" ")
+		} else {
+			builder.WriteString(", ")
 		}
-		result += ", " + fmt.Sprint(elements[i])
+		fmt.Fprint(&builder, elements[i])
 	}
 
-	return result
+	return builder.String()
 }
